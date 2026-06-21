@@ -1,0 +1,20 @@
+# --- Web UI ---
+streamlit
+
+# --- RAG framework (LangChain) ---
+langchain
+langchain-community          # FAISS vector store + PDF loaders
+langchain-openai             # LLM integration (works with any OpenAI-compatible API)
+langchain-huggingface        # free HuggingFace embeddings
+
+# --- Embeddings model backend ---
+sentence-transformers
+
+# --- Vector database (local, no server needed) ---
+faiss-cpu
+
+# --- PDF reading ---
+pypdf
+
+# --- Load the API settings from the .env file ---
+python-dotenv

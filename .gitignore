@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Generated vector store (rebuild with `python ingest.py`)
+vector_store/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# HuggingFace model cache (optional)
+.cache/
