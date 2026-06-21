@@ -21,9 +21,8 @@ import os
 from dotenv import load_dotenv
 import streamlit as st
 
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
-from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain.chains import create_retrieval_chain
 from langchain.chains.combine_documents import create_stuff_documents_chain
@@ -33,7 +32,7 @@ load_dotenv()
 
 # --- Configuration -----------------------------------------------------------
 VECTOR_STORE_DIR = "vector_store"
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"  # must match ingest.py
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")  # must match ingest.py
 
 # Your company's LLM API settings, read from the .env file.
 # These work with any OpenAI-compatible endpoint (most internal company
@@ -70,8 +69,13 @@ def load_rag_chain():
     @st.cache_resource means this runs a single time and is reused across
     chat turns, so the model and index are not reloaded on every message.
     """
-    # Re-create the SAME embedding model that was used during ingestion.
-    embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+    # Re-create the SAME embedding model that was used during ingestion
+    # (also served by your company's API — nothing is downloaded).
+    embeddings = OpenAIEmbeddings(
+        model=EMBEDDING_MODEL,
+        api_key=LLM_API_KEY,
+        base_url=LLM_BASE_URL,
+    )
 
     # Load the local FAISS index produced by ingest.py.
     # allow_dangerous_deserialization=True is safe here because we created

@@ -4,11 +4,7 @@ streamlit
 # --- RAG framework (LangChain) ---
 langchain
 langchain-community          # FAISS vector store + PDF loaders
-langchain-openai             # LLM integration (works with any OpenAI-compatible API)
-langchain-huggingface        # free HuggingFace embeddings
-
-# --- Embeddings model backend ---
-sentence-transformers
+langchain-openai             # LLM + embeddings (any OpenAI-compatible API)
 
 # --- Vector database (local, no server needed) ---
 faiss-cpu

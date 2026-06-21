@@ -10,5 +10,5 @@ __pycache__/
 .venv/
 venv/
 
-# HuggingFace model cache (optional)
+# Local caches (optional)
 .cache/
